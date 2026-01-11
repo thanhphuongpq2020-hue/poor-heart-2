@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In Your Heart</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0f0f12;
+  font-family: -apple-system, system-ui;
+  color: #f5f5f5;
+  overflow: hidden;
+}
+
+/* ROSES */
+#roses {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.rose {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.25;
+}
+
+/* CONTAINER */
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+  user-select: none;
+}
+
+/* HEART */
+.heart {
+  position: relative;
+  width: 180px;
+  height: 160px;
+  margin: 0 auto 20px;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 90px;
+  height: 140px;
+  background: #8b0000;
+  border-radius: 90px 90px 0 0;
+}
+.heart::before {
+  left: 90px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+.flame {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 24px;
+  height: 40px;
+  background: linear-gradient(#ffd27d, #ff4500);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.center-text {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  opacity: 0;
+}
+.heart.filled .center-text { opacity: 1; }
+
+/* GLOW */
+@keyframes glow {
+  0% { box-shadow: 0 0 0 rgba(255,90,90,0); }
+  50% { box-shadow: 0 0 35px rgba(255,120,120,0.8); }
+  100% { box-shadow: 0 0 15px rgba(255,90,90,0.4); }
+}
+.heart.glow::before,
+.heart.glow::after {
+  animation: glow 1.6s ease-out forwards;
+}
+
+/* WHITE GLOW */
+@keyframes whiteGlow {
+  0% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+  50% { box-shadow: 0 0 35px rgba(255,255,255,0.9); }
+  100% { box-shadow: 0 0 15px rgba(255,255,255,0.4); }
+}
+.heart.white-glow::before,
+.heart.white-glow::after {
+  animation: whiteGlow 1.6s ease-out forwards;
+}
+
+/* SYMBOLS */
+.symbols {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 10px;
+}
+.symbol {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1e1e26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: grab;
+  touch-action: none;
+}
+.hidden { visibility: hidden; }
+
+/* RESPONSE */
+.response {
+  margin-top: 18px;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.response.show { opacity: 0.8; }
+
+/* OFFER BUTTON */
+#offerBtn {
+  margin-top: 20px;
+  padding: 8px 20px;
+  background: transparent;
+  color: #f5f5f5;
+  border: 1px solid #555;
+  border-radius: 20px;
+  display: none;
+}
+
+/* ROSE OFFER */
+@keyframes flyToHeart {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+    opacity: 0;
+  }
+}
+.rose.offer {
+  animation: flyToHeart 1.2s ease-in forwards;
+}
+
+/* ANGELS */
+.angel {
+  position: fixed;
+  top: 14px;
+  width: 48px;
+  height: 64px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 2;
+}
+.angel-left { left: 14px; }
+.angel-right { right: 14px; transform: scaleX(-1); }
+.halo {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 26px;
+  height: 10px;
+  border: 2px solid #f6e27a;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.head {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  background: #f7d7b5;
+  border-radius: 50%;
+  margin: 6px auto 0;
+}
+.hair {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 30px;
+  height: 18px;
+  background: #f2c14e;
+  border-radius: 50% 50% 40% 40%;
+}
+.face::before,
+.face::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  width: 3px;
+  height: 3px;
+  background: #444;
+  border-radius: 50%;
+}
+.face::before { left: 7px; }
+.face::after { right: 7px; }
+.wings {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 44px;
+  height: 20px;
+  background: radial-gradient(circle at center, #fff 60%, transparent 61%);
+  transform: translateX(-50%);
+  opacity: 0.6;
+}
+.hands {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  width: 14px;
+  height: 10px;
+  background: #f7d7b5;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+</style>
+</head>
+
+<body>
+
+<div id="roses"></div>
+
+<div class="angel angel-left">
+  <div class="halo"></div>
+  <div class="head"><div class="hair"></div><div class="face"></div></div>
+  <div class="wings"></div>
+  <div class="hands"></div>
+</div>
+
+<div class="angel angel-right">
+  <div class="halo"></div>
+  <div class="head"><div class="hair"></div><div class="face"></div></div>
+  <div class="wings"></div>
+  <div class="hands"></div>
+</div>
+
+<div class="container">
+  <div id="heart" class="heart">
+    <div class="flame"></div>
+    <div class="center-text">Me + Jesus</div>
+  </div>
+
+  <div class="symbols">
+    <div id="jesus" class="symbol">✝︎</div>
+    <div id="me" class="symbol">●</div>
+  </div>
+
+  <div id="response" class="response"></div>
+  <button id="offerBtn">Dâng</button>
+</div>
+
+<script>
+const heart = document.getElementById("heart");
+const jesus = document.getElementById("jesus");
+const me = document.getElementById("me");
+const responseEl = document.getElementById("response");
+const rosesEl = document.getElementById("roses");
+const offerBtn = document.getElementById("offerBtn");
+
+const OFFER_KEY = "offer-time";
+const today = new Date().toISOString().slice(0,10);
+const responses = ["Hãy ở lại trong Ta.","Ta đã nhận con.","Đủ cho hôm nay.","Đừng sợ.","Ta ở đây."];
+
+let placed = { jesus:false, me:false };
+let history = JSON.parse(localStorage.getItem("surrender-log") || "{}");
+
+const offerTime = localStorage.getItem(OFFER_KEY);
+if (offerTime) {
+  const elapsed = Date.now() - Number(offerTime);
+  if (elapsed < 86400000) {
+    document.querySelector(".symbols").style.display = "none";
+    responseEl.style.display = "none";
+    offerBtn.style.display = "none";
+    rosesEl.innerHTML = "";
+    heart.classList.add("white-glow");
+  } else {
+    localStorage.removeItem(OFFER_KEY);
+    localStorage.removeItem("surrender-log");
+    location.reload();
+  }
+}
+
+function renderRoses() {
+  rosesEl.innerHTML = "";
+  const days = Object.keys(history).length;
+  for (let i=0;i<days;i++) {
+    const r=document.createElement("div");
+    r.className="rose"; r.textContent="🌹";
+    r.style.left=Math.random()*100+"%";
+    r.style.top=Math.random()*100+"%";
+    rosesEl.appendChild(r);
+  }
+  if (days>=30) offerBtn.style.display="inline-block";
+}
+renderRoses();
+
+if (history[today]) {
+  heart.classList.add("filled");
+  responseEl.textContent = history[today].message;
+  responseEl.classList.add("show");
+  jesus.classList.add("hidden");
+  me.classList.add("hidden");
+}
+
+function enableDrag(el,key){
+  let ox=0,oy=0;
+  el.addEventListener("pointerdown",e=>{
+    ox=e.clientX-el.getBoundingClientRect().left;
+    oy=e.clientY-el.getBoundingClientRect().top;
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener("pointermove",e=>{
+    if(!el.hasPointerCapture(e.pointerId))return;
+    el.style.position="fixed";
+    el.style.left=e.clientX-ox+"px";
+    el.style.top=e.clientY-oy+"px";
+  });
+  el.addEventListener("pointerup",e=>{
+    el.releasePointerCapture(e.pointerId);
+    const h=heart.getBoundingClientRect();
+    const s=el.getBoundingClientRect();
+    if(s.left>h.left&&s.right<h.right&&s.top>h.top&&s.bottom<h.bottom){
+      el.classList.add("hidden");
+      placed[key]=true;
+      checkComplete();
+    }
+  });
+}
+
+function checkComplete(){
+  if(placed.jesus&&placed.me&&!history[today]){
+    heart.classList.add("filled","glow");
+    const msg=responses[Math.floor(Math.random()*responses.length)];
+    responseEl.textContent=msg;
+    responseEl.classList.add("show");
+    history[today]={time:Date.now(),message:msg};
+    localStorage.setItem("surrender-log",JSON.stringify(history));
+    renderRoses();
+  }
+}
+
+offerBtn.addEventListener("click",()=>{
+  const roses=document.querySelectorAll(".rose");
+  const h=heart.getBoundingClientRect();
+  roses.forEach((r,i)=>{
+    const b=r.getBoundingClientRect();
+    r.style.setProperty("--dx",h.left+h.width/2-b.left+"px");
+    r.style.setProperty("--dy",h.top+h.height/2-b.top+"px");
+    setTimeout(()=>r.classList.add("offer"),i*30);
+  });
+  setTimeout(()=>{
+    localStorage.setItem(OFFER_KEY,Date.now());
+    location.reload();
+  },1600);
+});
+
+enableDrag(jesus,"jesus");
+enableDrag(me,"me");
+</script>
+
+</body>
+</html>
